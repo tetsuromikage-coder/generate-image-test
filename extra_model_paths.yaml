@@ -4,3 +4,4 @@ shared:
   text_encoders: text_encoders
   vae: vae
   loras: loras
+  model_patches: model_patches

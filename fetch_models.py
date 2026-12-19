@@ -8,6 +8,7 @@ import requests
 ROOT = Path("/workspace/models")
 BASE = "https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/"
 FILES = {
+    "model_patches/anima-lllite-inpainting-v2.safetensors": "5242e677d2be34ee70ca7c97c3b14ff5ee49838c03fc1e60ac4852a180db6ef5",
     "diffusion_models/anima-aesthetic-v1.1.safetensors": "3c1868387a3a1ff504bbb87c33678321965ead381fcf87afbd0264daa600c082",
     "text_encoders/qwen_3_06b_base.safetensors": "cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba",
     "vae/qwen_image_vae.safetensors": "a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f",
@@ -23,6 +24,8 @@ def fetch(name, expected):
                 raise SystemExit(f"Existing file has unexpected SHA-256: {target}")
         return
     url = BASE + name
+    if name.startswith("model_patches/"):
+        url = "https://huggingface.co/Comfy-Org/Anima-LLLite/resolve/main/" + name
     headers = {}
     if name.startswith("loras/"):
         url = "https://civitai.com/api/download/models/3484713?fileId=3392304"

@@ -29,3 +29,11 @@ cp -n extra_model_paths.yaml "$APP/"
 - 比較用に Inpaint（基本）、Blend（切り出しと合成）、Edge（輪郭保護）も収録しています。
 
 生成用の基本構成は Anima 配布元の example.png に埋め込まれたワークフローをもとにしています。
+
+## LLLite Inpainting v2
+
+Anima-Inpaint-LLLite.json は Auto と同じ切り出し・自動拡大・境界合成に [Anima LLLite Inpainting v2](https://huggingface.co/Comfy-Org/Anima-LLLite) を追加した版です。[作者の解説と利用条件](https://huggingface.co/kohya-ss/Anima-LLLite)を確認してください。
+
+- fetch_models.py がパッチを /workspace/models/model_patches/ に配置します。既存環境では extra_model_paths.yaml の shared に `model_patches: model_patches` を追記し、ComfyUI を再起動してください。
+- 初期値は LLLite strength 1.0、Denoise 0.52、BuFlat 0.25 です。マスクの外周を 12px 保護するため、細い範囲の修正では GrowMask の値を -4 などに変更します。
+- Auto と比較するときは両方の KSampler のシードを同じ値に固定し、画像・マスク・プロンプトをそろえます。
