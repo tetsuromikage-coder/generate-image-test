@@ -37,3 +37,29 @@ Anima-Inpaint-LLLite.json は Auto と同じ切り出し・自動拡大・境界
 - fetch_models.py がパッチを /workspace/models/model_patches/ に配置します。既存環境では extra_model_paths.yaml の shared に `model_patches: model_patches` を追記し、ComfyUI を再起動してください。
 - 初期値は LLLite strength 1.0、Denoise 0.52、BuFlat 0.25 です。マスクの外周を 12px 保護するため、細い範囲の修正では GrowMask の値を -4 などに変更します。
 - Auto と比較するときは両方の KSampler のシードを同じ値に固定し、画像・マスク・プロンプトをそろえます。
+
+## SnapRef v3 でキャラクターを参照する
+
+[ArcAnima/SnapRef](https://github.com/ArcAnima/SnapRef) の Anima 用ノードを使います。ComfyUI を用意したら、リポジトリ直下で `bash install_snapref.sh` を実行してください。Anima Base v1.0、SnapRef v3、テキストエンコーダー、VAE のみを取得・検証します。既存のノードや設定は保持されます。既存の extra_model_paths.yaml で /workspace/models の diffusion_models、loras、text_encoders、vae が指定されていることを確認して ComfyUI を再起動します。
+
+1. ブラウザを再読み込みして Anima-SnapRef-v3.json を開きます。SnapRef の REFERENCE 欄に、顔と服が見える1人の絵をドロップします。サンプルがない環境では自分の画像を選んでください。
+2. Character & Style は人物と画風、Character は人物を参照します。1人の参照画像を複数使う場合は Two characters をオフにします。
+3. 場面や動作をプロンプトに書き、実行します。初期値は Strength 1、Fidelity 1、Euler / simple、28 steps、CFG 4.5、1024×1024 です。服装を変えたい場合は Fidelity を少し下げて比較します。
+
+## SnapRef v3 と BuFlat の併用
+
+ComfyUI を用意したら、上記の BuFlat の取得条件を確認し、`bash install_snapref_buflat.sh` を実行します。SnapRef 単体版と併用版を導入します。Anima-SnapRef-BuFlat.json では参照モードを Character、BuFlat の strength_model を 0.65 に設定しています。初期シードは比較用に固定しています。構図を変えたい場合は KSampler の生成後の動作を randomize に切り替えてください。
+
+## 画像からポーズと奥行きを指定する
+
+ComfyUI の環境で `bash install_composition.sh` を実行します。上記の BuFlat の用意が必要です。SnapRef、BuFlat、[ComfyUI ControlNet Aux](https://github.com/Fannovel16/comfyui_controlnet_aux) の DWPose と Depth Anything V2 用ノード、[Anima LLLite](https://huggingface.co/Comfy-Org/Anima-LLLite) の Pose と Depth を使います。既存の ControlNet Aux は上書きしません。既存設定がある場合は config.yaml の annotator_ckpts_path を /workspace/models/annotators に、ComfyUI 側の shared に model_patches: model_patches を設定してください。再起動後にブラウザを再読み込みします。
+
+1. Anima-SnapRef-Composition.json を開き、① にキャラクター画像、② にポーズや構図の参考画像を読み込みます。参考画像は人物の手足まで写ったものが向いています。
+2. 生成サイズは 832×1216 です。縦横比が異なる画像は中央で切り抜かれます。「生成サイズ・中央トリミング」で幅と高さを変えると出力寸法も変わります。どちらも 16 の倍数を使ってください。
+3. ポーズや背景をプロンプトにも記述します。実行後、骨格と奥行きのプレビューを確認します。手足が欠ける場合は参照画像の構図や比率を見直してください。元の服や背景が強く出る場合は奥行きの強さを下げます。
+
+## 位置とポーズを優先する場合
+
+Anima-SnapRef-Layout.json を使います。構図画像を中央で切り抜かずに約100万画素・16px単位に調整します。緑チャンネルをぼかした単色画像を VAE でエンコードし、生成の初期画像と Any Test Like v2 のガイドに使用します。Pose と Depth も併用します。KSampler の denoise は 0.74 が初期値です。位置をさらに優先する場合は 0.61 に下げます。元の髪型や衣装、背景が残ることがあります。復元には install_composition.sh を実行してください。
+
+GitHub 版に参照画像は含まれません。初回は SnapRef-demo.png の欄にキャラクター画像を、Composition-demo.png の欄に構図画像を読み込んでください。

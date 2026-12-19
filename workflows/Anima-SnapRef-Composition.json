@@ -1,0 +1,1170 @@
+{
+  "id": "4eaea5cc-c075-4ba7-aa80-2d1cb128b7fa",
+  "revision": 0,
+  "last_node_id": 58,
+  "last_link_id": 27,
+  "nodes": [
+    {
+      "id": 15,
+      "type": "VAELoader",
+      "pos": [
+        0,
+        670
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            2,
+            14
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.40",
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "qwen_image_vae.safetensors"
+      ]
+    },
+    {
+      "id": 8,
+      "type": "VAEDecode",
+      "pos": [
+        2040,
+        92
+      ],
+      "size": [
+        210,
+        46
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 1
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.40",
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 45,
+      "type": "CLIPLoader",
+      "pos": [
+        0,
+        450
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            10,
+            11,
+            13
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.11.0",
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen_3_06b_base.safetensors",
+        "stable_diffusion",
+        "default"
+      ]
+    },
+    {
+      "id": 1,
+      "type": "PreviewImage",
+      "pos": [
+        2040,
+        260
+      ],
+      "size": [
+        560,
+        850
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.40",
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 19,
+      "type": "KSampler",
+      "pos": [
+        1650,
+        360
+      ],
+      "size": [
+        297.15631103515625,
+        266.5079040527344
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 4
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 5
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 6
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.40",
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        856853657535148,
+        "fixed",
+        28,
+        4.5,
+        "euler",
+        "simple",
+        1.0
+      ]
+    },
+    {
+      "id": 28,
+      "type": "EmptyLatentImage",
+      "pos": [
+        1650,
+        720
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "link": 8,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": 9,
+          "widget": {
+            "name": "height"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.40",
+        "Node name for S&R": "EmptyLatentImage"
+      },
+      "widgets_values": [
+        832,
+        1216,
+        1
+      ]
+    },
+    {
+      "id": 44,
+      "type": "UNETLoader",
+      "pos": [
+        0,
+        90
+      ],
+      "size": [
+        307.5999755859375,
+        82
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.11.0",
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "anima-base-v1.0.safetensors",
+        "default"
+      ]
+    },
+    {
+      "id": 11,
+      "type": "CLIPTextEncode",
+      "pos": [
+        850,
+        425
+      ],
+      "size": [
+        543.5120797468438,
+        293.0990356686963
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "title": "場面・動作・構図",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.65",
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "masterpiece, best quality, clean anime illustration, safe, solo adult woman, full body, standing with feet apart, one arm raised high waving hello, other hand on her hip, yellow hooded jacket, dark pants, sneakers, in a field of sunflowers, bright summer afternoon, distant mountains, blue sky, cheerful smile"
+      ]
+    },
+    {
+      "id": 12,
+      "type": "CLIPTextEncode",
+      "pos": [
+        850,
+        785
+      ],
+      "size": [
+        534.9724235619389,
+        113.27148951094102
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "title": "CLIP Text Encode (Negative Prompt)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.65",
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "worst quality, low quality, score_1, score_2, score_3, blurry, jpeg artifacts, sepia"
+      ]
+    },
+    {
+      "id": 46,
+      "type": "SnapRefSimple",
+      "title": "① キャラクター参照 • SnapRef",
+      "pos": [
+        360,
+        90
+      ],
+      "size": [
+        430,
+        740
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SnapRefSimple"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 12
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 13
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            20
+          ]
+        }
+      ],
+      "widgets_values": [
+        "snapref_v3.safetensors",
+        "SnapRef-demo.png",
+        "Character",
+        1.0,
+        1.0,
+        "none",
+        1.0,
+        "none",
+        1.0,
+        "none",
+        1.0,
+        "none",
+        1.0,
+        "none",
+        1.0,
+        "none",
+        1.0,
+        "none",
+        1.0,
+        "",
+        false
+      ]
+    },
+    {
+      "id": 47,
+      "type": "LoraLoaderModelOnly",
+      "title": "BuFlat  •  画風の強さ",
+      "pos": [
+        0,
+        260
+      ],
+      "size": [
+        310,
+        95
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 15
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            12
+          ]
+        }
+      ],
+      "widgets_values": [
+        "BuFlat.safetensors",
+        0.65
+      ]
+    },
+    {
+      "id": 48,
+      "type": "LoadImage",
+      "size": [
+        320,
+        480
+      ],
+      "flags": {},
+      "order": 48,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "title": "② 構図の参照画像",
+      "widgets_values": [
+        "Composition-demo.png",
+        "image"
+      ],
+      "pos": [
+        0,
+        945
+      ],
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            16
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "type": "ImageScale",
+      "size": [
+        310,
+        175
+      ],
+      "flags": {},
+      "order": 49,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageScale"
+      },
+      "title": "生成サイズ・中央トリミング",
+      "widgets_values": [
+        "lanczos",
+        832,
+        1216,
+        "center"
+      ],
+      "pos": [
+        370,
+        945
+      ],
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 16
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            17,
+            18,
+            19
+          ]
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "type": "GetImageSize",
+      "size": [
+        265,
+        115
+      ],
+      "flags": {},
+      "order": 50,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetImageSize"
+      },
+      "title": "生成サイズを取得",
+      "widgets_values": [],
+      "pos": [
+        380,
+        1210
+      ],
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 17
+        }
+      ],
+      "outputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            8
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            9
+          ]
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "type": "DWPreprocessor",
+      "size": [
+        335,
+        260
+      ],
+      "flags": {},
+      "order": 51,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "DWPreprocessor"
+      },
+      "title": "ポーズ抽出 • DWPose",
+      "widgets_values": [
+        "enable",
+        "enable",
+        "enable",
+        832,
+        "yolox_l.onnx",
+        "dw-ll_ucoco_384.onnx",
+        "disable"
+      ],
+      "pos": [
+        850,
+        920
+      ],
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 18
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            22,
+            26
+          ]
+        },
+        {
+          "name": "POSE_KEYPOINT",
+          "type": "POSE_KEYPOINT",
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "type": "DepthAnythingV2Preprocessor",
+      "size": [
+        335,
+        120
+      ],
+      "flags": {},
+      "order": 52,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "DepthAnythingV2Preprocessor"
+      },
+      "title": "奥行き抽出 • Depth Anything V2",
+      "widgets_values": [
+        "depth_anything_v2_vits.pth",
+        832
+      ],
+      "pos": [
+        850,
+        1330
+      ],
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 19
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            25,
+            27
+          ]
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "type": "ModelPatchLoader",
+      "size": [
+        370,
+        75
+      ],
+      "flags": {},
+      "order": 53,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ModelPatchLoader"
+      },
+      "title": "Pose • LLLite",
+      "widgets_values": [
+        "anima-lllite-pose-1.safetensors"
+      ],
+      "pos": [
+        850,
+        92
+      ],
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL_PATCH",
+          "type": "MODEL_PATCH",
+          "links": [
+            21
+          ]
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "type": "ModelPatchLoader",
+      "size": [
+        370,
+        75
+      ],
+      "flags": {},
+      "order": 54,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ModelPatchLoader"
+      },
+      "title": "Depth • LLLite",
+      "widgets_values": [
+        "anima-lllite-depth-1.safetensors"
+      ],
+      "pos": [
+        850,
+        253
+      ],
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL_PATCH",
+          "type": "MODEL_PATCH",
+          "links": [
+            24
+          ]
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "type": "AnimaLLLiteApply",
+      "size": [
+        315,
+        200
+      ],
+      "flags": {},
+      "order": 55,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "AnimaLLLiteApply"
+      },
+      "title": "ポーズの強さ",
+      "widgets_values": [
+        1.15,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        1280,
+        90
+      ],
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 20
+        },
+        {
+          "name": "model_patch",
+          "type": "MODEL_PATCH",
+          "link": 21
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 22
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            23
+          ]
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "type": "AnimaLLLiteApply",
+      "size": [
+        315,
+        200
+      ],
+      "flags": {},
+      "order": 56,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "AnimaLLLiteApply"
+      },
+      "title": "奥行きの強さ",
+      "widgets_values": [
+        0.85,
+        0.0,
+        1.0
+      ],
+      "pos": [
+        1650,
+        90
+      ],
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 23
+        },
+        {
+          "name": "model_patch",
+          "type": "MODEL_PATCH",
+          "link": 24
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 25
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "type": "PreviewImage",
+      "size": [
+        300,
+        480
+      ],
+      "flags": {},
+      "order": 57,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "title": "骨格プレビュー",
+      "widgets_values": [],
+      "pos": [
+        1270,
+        940
+      ],
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 26
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "type": "PreviewImage",
+      "size": [
+        300,
+        480
+      ],
+      "flags": {},
+      "order": 58,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "title": "奥行きプレビュー",
+      "widgets_values": [],
+      "pos": [
+        1650,
+        940
+      ],
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 27
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      19,
+      0,
+      8,
+      0,
+      "LATENT"
+    ],
+    [
+      2,
+      15,
+      0,
+      8,
+      1,
+      "VAE"
+    ],
+    [
+      3,
+      8,
+      0,
+      1,
+      0,
+      "IMAGE"
+    ],
+    [
+      4,
+      56,
+      0,
+      19,
+      0,
+      "MODEL"
+    ],
+    [
+      5,
+      11,
+      0,
+      19,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      6,
+      12,
+      0,
+      19,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      7,
+      28,
+      0,
+      19,
+      3,
+      "LATENT"
+    ],
+    [
+      8,
+      50,
+      0,
+      28,
+      0,
+      "INT"
+    ],
+    [
+      9,
+      50,
+      1,
+      28,
+      1,
+      "INT"
+    ],
+    [
+      10,
+      45,
+      0,
+      11,
+      0,
+      "CLIP"
+    ],
+    [
+      11,
+      45,
+      0,
+      12,
+      0,
+      "CLIP"
+    ],
+    [
+      12,
+      47,
+      0,
+      46,
+      0,
+      "MODEL"
+    ],
+    [
+      13,
+      45,
+      0,
+      46,
+      1,
+      "CLIP"
+    ],
+    [
+      14,
+      15,
+      0,
+      46,
+      2,
+      "VAE"
+    ],
+    [
+      15,
+      44,
+      0,
+      47,
+      0,
+      "MODEL"
+    ],
+    [
+      16,
+      48,
+      0,
+      49,
+      0,
+      "IMAGE"
+    ],
+    [
+      17,
+      49,
+      0,
+      50,
+      0,
+      "IMAGE"
+    ],
+    [
+      18,
+      49,
+      0,
+      51,
+      0,
+      "IMAGE"
+    ],
+    [
+      19,
+      49,
+      0,
+      52,
+      0,
+      "IMAGE"
+    ],
+    [
+      20,
+      46,
+      0,
+      55,
+      0,
+      "MODEL"
+    ],
+    [
+      21,
+      53,
+      0,
+      55,
+      1,
+      "MODEL_PATCH"
+    ],
+    [
+      22,
+      51,
+      0,
+      55,
+      2,
+      "IMAGE"
+    ],
+    [
+      23,
+      55,
+      0,
+      56,
+      0,
+      "MODEL"
+    ],
+    [
+      24,
+      54,
+      0,
+      56,
+      1,
+      "MODEL_PATCH"
+    ],
+    [
+      25,
+      52,
+      0,
+      56,
+      2,
+      "IMAGE"
+    ],
+    [
+      26,
+      51,
+      0,
+      57,
+      0,
+      "IMAGE"
+    ],
+    [
+      27,
+      52,
+      0,
+      58,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.48,
+      "offset": [
+        45,
+        35
+      ]
+    }
+  },
+  "version": 0.4
+}
