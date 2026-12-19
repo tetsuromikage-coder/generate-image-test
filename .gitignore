@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.env*
+.*token*
+*password*
+*.pem
+*.key
+*.log
+*.safetensors
+*.ckpt
+*.part
+input/
+output/
+models/
+*.png
+*.jpg
+*.webp
