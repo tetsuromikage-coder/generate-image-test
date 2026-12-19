@@ -1,0 +1,790 @@
+{
+  "id": "931b369a-b5ff-4619-970e-274ecee0a022",
+  "revision": 0,
+  "last_node_id": 52,
+  "last_link_id": 19,
+  "nodes": [
+    {
+      "id": 15,
+      "type": "VAELoader",
+      "pos": [
+        0,
+        890
+      ],
+      "size": [
+        350,
+        70
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            2,
+            14
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.40",
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "qwen_image_vae.safetensors"
+      ]
+    },
+    {
+      "id": 8,
+      "type": "VAEDecode",
+      "pos": [
+        1370,
+        340
+      ],
+      "size": [
+        220,
+        60
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 1
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            18
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.40",
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 45,
+      "type": "CLIPLoader",
+      "pos": [
+        0,
+        710
+      ],
+      "size": [
+        350,
+        110
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            8,
+            9
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.11.0",
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen_3_06b_base.safetensors",
+        "stable_diffusion",
+        "default"
+      ]
+    },
+    {
+      "id": 1,
+      "type": "PreviewImage",
+      "pos": [
+        1700,
+        60
+      ],
+      "size": [
+        480,
+        560
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.40",
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 19,
+      "type": "KSampler",
+      "pos": [
+        1000,
+        310
+      ],
+      "size": [
+        300,
+        285
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 4
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 5
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 6
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.40",
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        856853657535148,
+        "randomize",
+        30,
+        4,
+        "er_sde",
+        "simple",
+        0.52
+      ]
+    },
+    {
+      "id": 44,
+      "type": "UNETLoader",
+      "pos": [
+        0,
+        550
+      ],
+      "size": [
+        350,
+        90
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.11.0",
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "anima-aesthetic-v1.1.safetensors",
+        "default"
+      ]
+    },
+    {
+      "id": 11,
+      "type": "CLIPTextEncode",
+      "pos": [
+        425,
+        560
+      ],
+      "size": [
+        470,
+        180
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "title": "CLIP Text Encode (Positive Prompt)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.65",
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "masterpiece, best quality, a white fox sleeping under a maple tree, golden sunlight, autumn, anime landscape"
+      ]
+    },
+    {
+      "id": 12,
+      "type": "CLIPTextEncode",
+      "pos": [
+        425,
+        810
+      ],
+      "size": [
+        470,
+        145
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 9
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "title": "CLIP Text Encode (Negative Prompt)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.65",
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "worst quality, low quality, score_1, score_2, score_3, blurry, jpeg artifacts, sepia"
+      ]
+    },
+    {
+      "id": 46,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        425,
+        395
+      ],
+      "size": [
+        340,
+        90
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            19
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "BuFlat.safetensors",
+        0.25
+      ]
+    },
+    {
+      "id": 47,
+      "type": "LoadImage",
+      "flags": {},
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "example.png",
+        "image"
+      ],
+      "title": "画像を選択 → 右クリックでマスク編集",
+      "pos": [
+        0,
+        60
+      ],
+      "size": [
+        350,
+        410
+      ],
+      "order": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            11
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "type": "AnimaLocalCrop",
+      "flags": {},
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "AnimaLocalCrop"
+      },
+      "widgets_values": [
+        192,
+        16,
+        12
+      ],
+      "title": "切り出し・境界調整 (px)",
+      "pos": [
+        410,
+        60
+      ],
+      "size": [
+        255,
+        170
+      ],
+      "order": 5,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 11
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            13
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            16
+          ]
+        },
+        {
+          "name": "ANIMA_REGION",
+          "type": "ANIMA_REGION",
+          "links": [
+            17
+          ]
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "type": "VAEEncode",
+      "flags": {},
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAEEncode"
+      },
+      "widgets_values": [],
+      "pos": [
+        710,
+        60
+      ],
+      "size": [
+        225,
+        65
+      ],
+      "order": 4,
+      "inputs": [
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 13
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            15
+          ]
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "type": "SetLatentNoiseMask",
+      "flags": {},
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetLatentNoiseMask"
+      },
+      "widgets_values": [],
+      "pos": [
+        1000,
+        60
+      ],
+      "size": [
+        255,
+        80
+      ],
+      "order": 6,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 15
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 16
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "type": "AnimaLocalBlend",
+      "flags": {},
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "AnimaLocalBlend"
+      },
+      "widgets_values": [],
+      "title": "元の位置に合成",
+      "pos": [
+        1370,
+        60
+      ],
+      "size": [
+        265,
+        165
+      ],
+      "order": 13,
+      "inputs": [
+        {
+          "name": "region",
+          "type": "ANIMA_REGION",
+          "link": 17
+        },
+        {
+          "name": "decoded",
+          "type": "IMAGE",
+          "link": 18
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "type": "DifferentialDiffusion",
+      "flags": {},
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "DifferentialDiffusion"
+      },
+      "widgets_values": [
+        1.0
+      ],
+      "pos": [
+        700,
+        295
+      ],
+      "size": [
+        250,
+        65
+      ],
+      "order": 7,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 19
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            4
+          ]
+        }
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      19,
+      0,
+      8,
+      0,
+      "LATENT"
+    ],
+    [
+      2,
+      15,
+      0,
+      8,
+      1,
+      "VAE"
+    ],
+    [
+      3,
+      51,
+      0,
+      1,
+      0,
+      "IMAGE"
+    ],
+    [
+      4,
+      52,
+      0,
+      19,
+      0,
+      "MODEL"
+    ],
+    [
+      5,
+      11,
+      0,
+      19,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      6,
+      12,
+      0,
+      19,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      7,
+      50,
+      0,
+      19,
+      3,
+      "LATENT"
+    ],
+    [
+      8,
+      45,
+      0,
+      11,
+      0,
+      "CLIP"
+    ],
+    [
+      9,
+      45,
+      0,
+      12,
+      0,
+      "CLIP"
+    ],
+    [
+      10,
+      44,
+      0,
+      46,
+      0,
+      "MODEL"
+    ],
+    [
+      11,
+      47,
+      0,
+      49,
+      0,
+      "IMAGE"
+    ],
+    [
+      12,
+      47,
+      1,
+      49,
+      1,
+      "MASK"
+    ],
+    [
+      13,
+      49,
+      0,
+      48,
+      0,
+      "IMAGE"
+    ],
+    [
+      14,
+      15,
+      0,
+      48,
+      1,
+      "VAE"
+    ],
+    [
+      15,
+      48,
+      0,
+      50,
+      0,
+      "LATENT"
+    ],
+    [
+      16,
+      49,
+      1,
+      50,
+      1,
+      "MASK"
+    ],
+    [
+      17,
+      49,
+      2,
+      51,
+      0,
+      "ANIMA_REGION"
+    ],
+    [
+      18,
+      8,
+      0,
+      51,
+      1,
+      "IMAGE"
+    ],
+    [
+      19,
+      46,
+      0,
+      52,
+      0,
+      "MODEL"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.63,
+      "offset": [
+        55,
+        60
+      ]
+    }
+  },
+  "version": 0.4
+}
